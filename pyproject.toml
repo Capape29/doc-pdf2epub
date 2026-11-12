@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "doc-pdf2epub"
+version = "0.1.0"
+description = "Conversión semántica de DOCX y PDF a EPUB con OCR"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "mammoth>=1.9,<2", "PyMuPDF>=1.25,<2", "pytesseract>=0.3.13,<0.4",
+  "pdf2image>=1.17,<2", "EbookLib>=0.19,<0.21", "beautifulsoup4>=4.13,<5",
+  "Pillow>=11,<13", "streamlit>=1.42,<2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "mypy>=1.15,<2", "build>=1.2,<2", "python-docx>=1.1,<2"]
+
+[project.scripts]
+doc2epub = "doc2epub.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["doc2epub*"]
+
+[tool.mypy]
+ignore_missing_imports = true
+check_untyped_defs = true
+follow_imports = "skip"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["integration: requiere Tesseract, Poppler e idioma spa"]

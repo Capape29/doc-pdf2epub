@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+pytest-cache-files-*/
+.mypy_cache/
+build/
+dist/
+*.egg-info/
+# Material de pruebas local; conservarlo fuera del repositorio.
+/diagnostics/
+/books/
+/tests/
