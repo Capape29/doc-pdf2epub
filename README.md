@@ -4,6 +4,12 @@ Folio es una herramienta gratuita que convierte documentos PDF y DOCX en libros 
 
 **[Abrir Folio](https://capape29.github.io/doc-pdf2epub/)** · Sin registro ni instalación
 
+## Próximas mejoras
+
+El primer objetivo es que las líneas de un mismo párrafo vuelvan a leerse de corrido en el EPUB. Después vendrán la limpieza de encabezados repetidos y la navegación por capítulos.
+
+[Consulta el plan de 30 días y sigue el progreso de Folio](ROADMAP.md).
+
 ## Cómo convertir un documento
 
 1. Abre Folio y arrastra un PDF o DOCX al área de conversión. También puedes pulsar **Seleccionar archivo**.
