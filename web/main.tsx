@@ -25,7 +25,7 @@ function App() {
   return (
     <>
       <header>
-        <b>◩ Folio</b>
+        <b><img src="./favicon.svg?v=2" width="22" height="22" alt="" /> Folio</b>
         <span>● Procesamiento local</span>
       </header>
       <main>
