@@ -1,4 +1,5 @@
-﻿import JSZip from "jszip";
+import { imagePages, classify } from "./pages";
+import JSZip from "jszip";
 import type { Worker } from "tesseract.js";
 const xml = (s: string) =>
   s
@@ -17,6 +18,7 @@ export async function convert(
   lang: string,
   cover: File | undefined,
   report: (s: string, n: number) => void,
+  ranges = "",
 ) {
   const zip = new JSZip();
   zip.file("mimetype", "application/epub+zip", { compression: "STORE" });
@@ -88,13 +90,16 @@ export async function convert(
     const doc = await task.promise;
     let worker: Worker | undefined;
     try {
+      const preserved = imagePages(ranges, doc.numPages);
       for (let i = 1; i <= doc.numPages; i++) {
         const progress = 5 + (85 * (i - 1)) / doc.numPages;
         report("Página " + i + " de " + doc.numPages, progress);
         const page = await doc.getPage(i);
         const lines: string[] = [];
         let y = NaN;
-        for (const item of (await page.getTextContent()).items) {
+        for (const item of preserved.has(i)
+          ? []
+          : (await page.getTextContent()).items) {
           if (!("str" in item)) continue;
           if (!lines.length || Math.abs(item.transform[5] - y) > 3)
             lines.push("");
@@ -106,17 +111,6 @@ export async function convert(
           .filter(Boolean)
           .join("\n");
         if (!content) {
-          report("OCR · Página " + i + " de " + doc.numPages, progress);
-          if (!worker) {
-            const { createWorker } = await import("tesseract.js");
-            const base = new URL("./ocr/", location.href).href;
-            worker = await createWorker(lang, 1, {
-              workerPath: base + "worker.min.js",
-              corePath: base,
-              langPath: base.slice(0, -1),
-              workerBlobURL: false,
-            });
-          }
           const canvas = document.createElement("canvas");
           const size = page.getViewport({ scale: 1 });
           const viewport = page.getViewport({
@@ -125,8 +119,23 @@ export async function convert(
           canvas.width = viewport.width;
           canvas.height = viewport.height;
           await page.render({ canvas, viewport }).promise;
-          content = (await worker.recognize(canvas)).data.text.trim();
-          if (!content)
+          const kind = preserved.has(i) ? "image" : classify(canvas);
+          if (kind === "text") {
+            report("OCR · Página " + i + " de " + doc.numPages, progress);
+            if (!worker) {
+              const { createWorker } = await import("tesseract.js");
+              const base = new URL("./ocr/", location.href).href;
+              worker = await createWorker(lang, 1, {
+                workerPath: base + "worker.min.js",
+                corePath: base,
+                langPath: base.slice(0, -1),
+                workerBlobURL: false,
+              });
+            }
+            const { data } = await worker.recognize(canvas);
+            if (data.confidence >= 50) content = data.text.trim();
+          }
+          if (!content && kind !== "blank")
             body +=
               "<div>" +
               addImage(

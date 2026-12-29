@@ -16,6 +16,13 @@ try {
   for (const file of process.argv.slice(2)) {
     await page.goto(process.env.TEST_URL || server.resolvedUrls.local[0]);
     await page.locator(".drop input").setInputFiles(file);
+    const mixed = file.endsWith("mixed.pdf");
+    let ocr = false;
+    const track = (r) => {
+      if (r.url().includes("/ocr/")) ocr = true;
+    };
+    page.on("request", track);
+    if (mixed) await page.locator('[name="ranges"]').fill("1");
     await page.locator("form button:last-child").click();
     await page
       .locator("a[download], [role=alert]")
@@ -34,6 +41,11 @@ try {
     );
     const html = await zip.file("text.xhtml").async("string");
     assert.match(html, /Folio/i);
+    page.off("request", track);
+    if (mixed) {
+      assert.equal(ocr, false);
+      assert.equal(html.match(/<img /g)?.length, 2);
+    }
     console.log(file, "OK");
   }
 } finally {

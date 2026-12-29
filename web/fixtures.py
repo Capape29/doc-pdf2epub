@@ -15,3 +15,7 @@ with pymupdf.open() as pdf, pymupdf.open() as scan:
     pdf.save(folder / "test.pdf")
     scan.new_page().insert_image(page.rect, stream=page.get_pixmap().tobytes())
     scan.save(folder / "scan.pdf")
+    scan.new_page()
+    scan.new_page().draw_circle((200,200),100,fill=(0,0,1))
+    scan.insert_pdf(pdf)
+    scan.save(folder / "mixed.pdf")

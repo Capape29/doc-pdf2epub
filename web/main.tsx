@@ -1,3 +1,4 @@
+import { PageError } from "./pages";
 import { useState } from "react";
 import { createRoot } from "react-dom/client";
 import "./style.css";
@@ -76,9 +77,11 @@ function App() {
                       update(s);
                       set(n);
                     },
+                    String(fields.get("ranges") || ""),
                   );
                   done(URL.createObjectURL(blob));
                 } catch (err) {
+                  if (err instanceof PageError) return fail(err.message);
                   console.error(err);
                   fail(
                     "No se pudo convertir. Comprueba que el archivo sea válido, esté sin contraseña y tengas conexión para cargar el OCR.",
@@ -116,6 +119,15 @@ function App() {
                 Portada (opcional)
                 <input type="file" name="cover" accept="image/png,image/jpeg" />
               </label>
+              {/\.pdf$/i.test(file.name) && (
+                <label>
+                  Conservar como imagen, sin OCR (opcional)
+                  <input name="ranges" placeholder="Ej. 1, 3-5, 12" />
+                  <span style={{ fontWeight: 400 }}>
+                    Cuenta desde la primera p?gina del PDF, incluida la portada.
+                  </span>
+                </label>
+              )}
               <button>Convertir a EPUB →</button>
             </form>
           ) : (
