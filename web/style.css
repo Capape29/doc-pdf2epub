@@ -1,0 +1,147 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f6f5eb;
+  color: #193e35;
+  font:
+    16px/1.5 system-ui,
+    sans-serif;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: auto;
+  padding: 22px 5%;
+  border-bottom: 1px solid #dadfd2;
+}
+b {
+  font: bold 30px Georgia;
+  letter-spacing: -1px;
+}
+header span,
+footer,
+details {
+  font-size: 13px;
+  color: #46655a;
+}
+main {
+  text-align: center;
+  margin: 6vh auto;
+  width: min(92%, 560px);
+  padding-bottom: 40px;
+}
+small {
+  letter-spacing: 3px;
+  font-size: 11px;
+  font-weight: 750;
+}
+h1 {
+  font: normal clamp(44px, 8vw, 74px)/0.99 Georgia;
+  letter-spacing: -0.05em;
+  margin: 16px 0;
+}
+i {
+  color: #23765c;
+}
+p {
+  color: #52665b;
+}
+section {
+  background: #fffef9;
+  border: 1px solid #d6ddcf;
+  box-shadow: 0 12px 34px #203d3010;
+  border-radius: 24px;
+  padding: 16px;
+  margin: 30px 0 20px;
+  overflow-wrap: anywhere;
+}
+.drop {
+  display: block;
+  border: 2px dashed #aec5b7;
+  border-radius: 14px;
+  position: relative;
+  padding: 36px 5px;
+  background: #f5faf3;
+}
+.drop:hover,
+.drop:focus-within {
+  background: #ebf5e9;
+  border-color: #23765c;
+}
+.drop input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+}
+h2 {
+  font: normal 25px Georgia;
+  margin: 10px 0 24px;
+}
+button,
+a,
+.drop span {
+  display: inline-block;
+  border: none;
+  background: #175844;
+  color: white;
+  border-radius: 11px;
+  font: 600 16px system-ui;
+  text-decoration: none;
+  padding: 15px 26px;
+  cursor: pointer;
+}
+.link {
+  display: block;
+  background: none;
+  color: #175844;
+  text-decoration: underline;
+  margin: auto;
+  font-size: 14px;
+}
+form {
+  text-align: left;
+  padding: 12px;
+}
+form .link {
+  display: inline;
+  padding: 8px;
+}
+form label {
+  display: block;
+  font-weight: 600;
+  font-size: 14px;
+  margin: 14px 0;
+}
+input,
+select {
+  display: block;
+  width: 100%;
+  background: white;
+  font: 16px system-ui;
+  border: 1px solid #bdcdc0;
+  border-radius: 8px;
+  padding: 10px;
+  margin-top: 5px;
+}
+form button:last-child,
+progress {
+  width: 100%;
+  accent-color: #175844;
+}
+details {
+  margin: 16px auto;
+  max-width: 440px;
+}
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+[role="alert"] {
+  color: #a32d18;
+}

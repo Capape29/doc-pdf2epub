@@ -11,3 +11,6 @@ dist/
 /diagnostics/
 /books/
 /tests/
+
+/web/node_modules/
+/web/public/ocr/
