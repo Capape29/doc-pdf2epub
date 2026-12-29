@@ -1,6 +1,7 @@
 import { imagePages, classify } from "./pages";
 import JSZip from "jszip";
 import type { Worker } from "tesseract.js";
+import { joinBrokenWords } from "./lines";
 const xml = (s: string) =>
   s
     .replace(
@@ -145,7 +146,7 @@ export async function convert(
               "</div>";
           canvas.width = 0;
         }
-        body += content
+        body += joinBrokenWords(content)
           .split(/\n+/)
           .filter(Boolean)
           .map((l) => "<p>" + xml(l) + "</p>")

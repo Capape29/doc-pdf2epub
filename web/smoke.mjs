@@ -41,6 +41,7 @@ try {
     );
     const html = await zip.file("text.xhtml").async("string");
     assert.match(html, /Folio/i);
+    if (file.endsWith(".pdf")) assert.match(html, /comprensión/i);
     page.off("request", track);
     if (mixed) {
       assert.equal(ocr, false);
