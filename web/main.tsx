@@ -183,8 +183,8 @@ function App() {
         </footer>
         <details>
           <summary>¿Qué conserva la conversión?</summary>En DOCX se conservan
-          títulos, listas, tablas e imágenes compatibles. En PDF se extrae el
-          texto por líneas. Las ilustraciones y las columnas pueden perderse.
+          títulos, listas, tablas e imágenes compatibles. En PDF se agrupan
+          líneas para reconstruir párrafos. Las ilustraciones y las columnas pueden perderse.
           Las páginas sin texto usan OCR y pueden tardar varios minutos. Mantén
           esta pestaña abierta.
         </details>

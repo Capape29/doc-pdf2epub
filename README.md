@@ -6,7 +6,7 @@ Folio es una herramienta gratuita que convierte documentos PDF y DOCX en libros 
 
 ## Próximas mejoras
 
-El primer objetivo es que las líneas de un mismo párrafo vuelvan a leerse de corrido en el EPUB. Después vendrán la limpieza de encabezados repetidos y la navegación por capítulos.
+Los próximos pasos son quitar los números de página y los encabezados repetidos que interrumpen la lectura en el EPUB.
 
 [Consulta el plan de 30 días y sigue el progreso de Folio](ROADMAP.md).
 
@@ -25,7 +25,7 @@ El primer objetivo es que las líneas de un mismo párrafo vuelvan a leerse de c
 | Documento | Resultado en el EPUB |
 | --- | --- |
 | DOCX | Conserva títulos, listas, tablas, énfasis e imágenes compatibles en PNG, JPEG y GIF. |
-| PDF con texto seleccionable | Extrae el texto línea por línea e intenta unir palabras cortadas por un guion al final del renglón. |
+| PDF con texto seleccionable | Agrupa líneas en párrafos según su posición, tamaño y contenido. Intenta unir palabras cortadas por un guion al final del renglón. |
 | PDF escaneado | Busca indicios de texto en cada página sin texto extraíble y aplica reconocimiento óptico de caracteres (OCR) cuando corresponde. |
 | PDF con páginas mixtas | Combina los métodos anteriores según el contenido de cada página. Omite las páginas en blanco que detecta y conserva como imágenes las que no puede transcribir con suficiente confianza. |
 
@@ -36,6 +36,8 @@ El primer objetivo es que las líneas de un mismo párrafo vuelvan a leerse de c
 Los libros escaneados pueden tardar varios minutos. Si el navegador se queda sin memoria, prueba a dividir el PDF en partes más pequeñas.
 
 ## Qué conviene revisar
+
+- **Párrafos.** Folio intenta reconstruirlos dentro de cada página, también en los escaneos. Puede interpretar versos como prosa o dejar un salto cuando una oración termina justo al final de una línea.
 
 - **Diseños complejos.** En PDF, las columnas pueden leerse en un orden inesperado y algunas ilustraciones o tablas pueden perderse. Conserva esas páginas como imágenes si el diseño es importante.
 - **Calidad del escaneo.** Las manchas, el texto inclinado y la baja resolución pueden provocar errores de reconocimiento.

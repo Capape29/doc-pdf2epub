@@ -41,7 +41,14 @@ try {
     );
     const html = await zip.file("text.xhtml").async("string");
     assert.match(html, /Folio/i);
-    if (file.endsWith(".pdf")) assert.match(html, /comprensión/i);
+    if (file.endsWith(".pdf")) {
+      assert.match(html, /<p>Folio digital<\/p>/i);
+      assert.match(
+        html,
+        /<p>La lectura mejora la comprensión de los textos y permite aprender nuevas palabras\.<\/p>/i,
+      );
+      assert.match(html, /<p>Otro texto independiente\.<\/p>/i);
+    }
     page.off("request", track);
     if (mixed) {
       assert.equal(ocr, false);

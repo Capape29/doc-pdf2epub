@@ -1,7 +1,7 @@
 import { imagePages, classify } from "./pages";
 import JSZip from "jszip";
 import type { Worker } from "tesseract.js";
-import { joinBrokenWords } from "./lines";
+import { paragraphs, pdfLines } from "./lines";
 const xml = (s: string) =>
   s
     .replace(
@@ -96,21 +96,13 @@ export async function convert(
         const progress = 5 + (85 * (i - 1)) / doc.numPages;
         report("Página " + i + " de " + doc.numPages, progress);
         const page = await doc.getPage(i);
-        const lines: string[] = [];
-        let y = NaN;
-        for (const item of preserved.has(i)
-          ? []
-          : (await page.getTextContent()).items) {
-          if (!("str" in item)) continue;
-          if (!lines.length || Math.abs(item.transform[5] - y) > 3)
-            lines.push("");
-          lines[lines.length - 1] += item.str;
-          y = item.transform[5];
-        }
-        let content = lines
-          .map((l) => l.trim())
-          .filter(Boolean)
-          .join("\n");
+        let content = preserved.has(i)
+          ? ""
+          : pdfLines(
+              (await page.getTextContent()).items.filter(
+                (item) => "str" in item,
+              ),
+            );
         if (!content) {
           const canvas = document.createElement("canvas");
           const size = page.getViewport({ scale: 1 });
@@ -133,8 +125,17 @@ export async function convert(
                 workerBlobURL: false,
               });
             }
-            const { data } = await worker.recognize(canvas);
-            if (data.confidence >= 50) content = data.text.trim();
+            const { data } = await worker.recognize(
+              canvas,
+              {},
+              { text: true, blocks: true },
+            );
+            if (data.confidence >= 50) {
+              const blocks = data.blocks
+                ?.flatMap((block) => block.paragraphs.map((p) => p.text.trim()))
+                .filter(Boolean);
+              content = blocks?.length ? blocks.join("\n\n") : data.text.trim();
+            }
           }
           if (!content && kind !== "blank")
             body +=
@@ -146,9 +147,7 @@ export async function convert(
               "</div>";
           canvas.width = 0;
         }
-        body += joinBrokenWords(content)
-          .split(/\n+/)
-          .filter(Boolean)
+        body += paragraphs(content)
           .map((l) => "<p>" + xml(l) + "</p>")
           .join("");
         page.cleanup();
