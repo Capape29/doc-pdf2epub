@@ -9,7 +9,7 @@ La meta es trabajar en una mejora por día, empezando por la calidad de lectura.
 ## Semana 1 · Calidad del texto
 
 - [x] **Día 1.** Reconstruir párrafos sin unir bloques de texto independientes.
-- [ ] **Día 2.** Quitar la numeración de página sin borrar cifras del texto.
+- [x] **Día 2.** Quitar la numeración de página sin borrar cifras del texto.
 - [ ] **Día 3.** Detectar y eliminar encabezados y pies repetidos.
 - [ ] **Día 4.** Unir palabras cortadas por un guion entre dos páginas.
 - [ ] **Día 5.** Limpiar espacios y caracteres introducidos por el OCR.

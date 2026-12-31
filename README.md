@@ -6,7 +6,7 @@ Folio es una herramienta gratuita que convierte documentos PDF y DOCX en libros 
 
 ## Próximas mejoras
 
-Los próximos pasos son quitar los números de página y los encabezados repetidos que interrumpen la lectura en el EPUB.
+El próximo paso es detectar los encabezados y pies repetidos que interrumpen la lectura en el EPUB.
 
 [Consulta el plan de 30 días y sigue el progreso de Folio](ROADMAP.md).
 
@@ -36,6 +36,8 @@ Los próximos pasos son quitar los números de página y los encabezados repetid
 Los libros escaneados pueden tardar varios minutos. Si el navegador se queda sin memoria, prueba a dividir el PDF en partes más pequeñas.
 
 ## Qué conviene revisar
+
+- **Numeración.** En PDF digitales y escaneados, Folio quita los números aislados del margen superior o inferior cuando forman una secuencia entre páginas cercanas. Puede conservar números sueltos o romanos. Las páginas guardadas como imagen permanecen intactas.
 
 - **Párrafos.** Folio intenta reconstruirlos dentro de cada página, también en los escaneos. Puede interpretar versos como prosa o dejar un salto cuando una oración termina justo al final de una línea.
 

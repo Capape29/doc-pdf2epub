@@ -50,6 +50,12 @@ try {
       assert.match(html, /<p>Otro texto independiente\.<\/p>/i);
     }
     page.off("request", track);
+    if (file.endsWith("numbered.pdf")) {
+      for (const n of [41, 42, 43, 44]) {
+        assert.equal(html.split("<p>" + n + "</p>").length - 1, 1, html);
+      }
+      assert.equal(html.match(/2026 se publicaron 42 libros/g)?.length, 4);
+    }
     if (mixed) {
       assert.equal(ocr, false);
       assert.equal(html.match(/<img /g)?.length, 2);

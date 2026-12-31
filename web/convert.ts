@@ -2,6 +2,7 @@ import { imagePages, classify } from "./pages";
 import JSZip from "jszip";
 import type { Worker } from "tesseract.js";
 import { paragraphs, pdfLines } from "./lines";
+import { removePageNumbers, type TextPage } from "./numbering";
 const xml = (s: string) =>
   s
     .replace(
@@ -92,20 +93,28 @@ export async function convert(
     let worker: Worker | undefined;
     try {
       const preserved = imagePages(ranges, doc.numPages);
+      const pages: (TextPage & { image: string })[] = [];
       for (let i = 1; i <= doc.numPages; i++) {
         const progress = 5 + (85 * (i - 1)) / doc.numPages;
         report("Página " + i + " de " + doc.numPages, progress);
         const page = await doc.getPage(i);
+        const positions: number[] = [];
+        let image = "";
+        const size = page.getViewport({ scale: 1 });
         let content = preserved.has(i)
           ? ""
           : pdfLines(
               (await page.getTextContent()).items.filter(
                 (item) => "str" in item,
               ),
+              (row) =>
+                positions.push(
+                  size.convertToViewportPoint(row.x, row.y + row.size / 2)[1] /
+                    size.height,
+                ),
             );
         if (!content) {
           const canvas = document.createElement("canvas");
-          const size = page.getViewport({ scale: 1 });
           const viewport = page.getViewport({
             scale: Math.min(3, 2600 / Math.max(size.width, size.height)),
           });
@@ -132,13 +141,23 @@ export async function convert(
             );
             if (data.confidence >= 50) {
               const blocks = data.blocks
-                ?.flatMap((block) => block.paragraphs.map((p) => p.text.trim()))
+                ?.flatMap((block) =>
+                  block.paragraphs.map((p) => {
+                    for (const line of p.lines) {
+                      if (line.text.trim())
+                        positions.push(
+                          (line.bbox.y0 + line.bbox.y1) / (2 * canvas.height),
+                        );
+                    }
+                    return p.text.trim();
+                  }),
+                )
                 .filter(Boolean);
               content = blocks?.length ? blocks.join("\n\n") : data.text.trim();
             }
           }
           if (!content && kind !== "blank")
-            body +=
+            image =
               "<div>" +
               addImage(
                 canvas.toDataURL("image/jpeg").split(",")[1],
@@ -147,11 +166,16 @@ export async function convert(
               "</div>";
           canvas.width = 0;
         }
-        body += paragraphs(content)
-          .map((l) => "<p>" + xml(l) + "</p>")
-          .join("");
+        pages.push({ text: content, positions, image });
         page.cleanup();
       }
+      removePageNumbers(pages).forEach((content, index) => {
+        body +=
+          pages[index].image +
+          paragraphs(content)
+            .map((l) => "<p>" + xml(l) + "</p>")
+            .join("");
+      });
     } finally {
       await worker?.terminate();
       await task.destroy();

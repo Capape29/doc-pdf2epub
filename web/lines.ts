@@ -10,6 +10,7 @@ type Row = { text: string; x: number; y: number; size: number };
 // PDF coordinates increase upwards. Keep layout boundaries before dehyphenating.
 export function pdfLines(
   items: Iterable<{ str: string; transform: number[]; height: number }>,
+  onRow?: (row: Row) => void,
 ) {
   const rows: Row[] = [];
   for (const item of items) {
@@ -23,6 +24,7 @@ export function pdfLines(
   }
   return rows
     .map((row, i) => {
+      onRow?.(row);
       const prev = rows[i - 1];
       if (!prev) return row.text.trim();
       const step = (prev.y - row.y) / prev.size;
