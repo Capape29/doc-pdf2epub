@@ -1,5 +1,52 @@
 import assert from "node:assert/strict";
-import { removePageNumbers } from "./numbering.ts";
+import { cleanMargins, removePageNumbers } from "./numbering.ts";
+const decorated = {
+  text: "* Presentación *\ncontenido",
+  positions: [0.109, 0.19],
+};
+assert.deepEqual(cleanMargins([decorated, decorated]), [
+  "\ncontenido",
+  "\ncontenido",
+]);
+const sheet = (title, y = 0.05) => ({
+  text: title + "\nPresentación\n-11-\nPowered by EY CamScanner",
+  positions: [y, 0.4, 0.9, 0.987],
+});
+const pair = [
+  sheet("* Presentación *"),
+  {
+    text: "PRESENTACION\nPresentación\n-12-\nPowered by CamScanner",
+    positions: [0.052, 0.4, 0.9, 0.987],
+  },
+];
+assert.deepEqual(
+  cleanMargins(pair).map((t) => t.trim()),
+  ["Presentación", "Presentación"],
+);
+for (const pages of [
+  [sheet("Título")],
+  [sheet("Título"), sheet("Título", 0.18)],
+  [sheet("Capítulo 1"), sheet("Capítulo 2")],
+]) {
+  assert.deepEqual(
+    cleanMargins(pages).map((t) => t.split("\n")[0]),
+    pages.map((p) => p.text.split("\n")[0]),
+  );
+}
+const close = {
+  text: "Título\ntexto\ncontenido",
+  positions: [0.06, 0.08, 0.3],
+};
+assert.deepEqual(cleanMargins([close, close]), [close.text, close.text]);
+assert.deepEqual(
+  cleanMargins([topPage("Autor"), topPage("Obra"), topPage("Autor")]).map((s) =>
+    s.trim(),
+  ),
+  ["texto", "Obra\ntexto", "texto"],
+);
+function topPage(label) {
+  return { text: label + "\ntexto", positions: [0.05, 0.4] };
+}
 const scans = ["-]11-", "-12-"].map((n) => ({
   text: "Texto\n" + n + "\nMarca del escáner",
   positions: [0.83, 0.902, 0.987],

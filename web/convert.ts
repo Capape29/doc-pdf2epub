@@ -2,7 +2,7 @@ import { imagePages, classify } from "./pages";
 import JSZip from "jszip";
 import type { Worker } from "tesseract.js";
 import { paragraphs, pdfLines } from "./lines";
-import { removePageNumbers, type TextPage } from "./numbering";
+import { cleanMargins, type TextPage } from "./numbering";
 const xml = (s: string) =>
   s
     .replace(
@@ -169,7 +169,7 @@ export async function convert(
         pages.push({ text: content, positions, image });
         page.cleanup();
       }
-      removePageNumbers(pages).forEach((content, index) => {
+      cleanMargins(pages).forEach((content, index) => {
         body +=
           pages[index].image +
           paragraphs(content)

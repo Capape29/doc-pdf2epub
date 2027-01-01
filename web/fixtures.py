@@ -34,3 +34,17 @@ with pymupdf.open() as numbered, pymupdf.open() as book:
         else:
             book.new_page().insert_image(page.rect, stream=page.get_pixmap().tobytes())
     book.save(folder / "numbered.pdf")
+
+with pymupdf.open(folder / "test.pdf") as base, pymupdf.open() as book:
+    for i in range(4):
+        with pymupdf.open() as source:
+            source.insert_pdf(base)
+            page = source[0]
+            page.insert_text((150, 38), "Revista de lectura", fontsize=20)
+            page.insert_text((150, 470), "Revista de lectura", fontsize=20)
+            page.insert_text((150, 802), "Ediciones del Sur", fontsize=20)
+            if i < 2:
+                book.insert_pdf(source)
+            else:
+                book.new_page().insert_image(page.rect, stream=page.get_pixmap().tobytes())
+    book.save(folder / "margins.pdf")

@@ -6,7 +6,7 @@ Folio es una herramienta gratuita que convierte documentos PDF y DOCX en libros 
 
 ## Próximas mejoras
 
-El próximo paso es detectar los encabezados y pies repetidos que interrumpen la lectura en el EPUB.
+El próximo paso es unir palabras cortadas por un guion entre dos páginas.
 
 [Consulta el plan de 30 días y sigue el progreso de Folio](ROADMAP.md).
 
@@ -36,6 +36,8 @@ El próximo paso es detectar los encabezados y pies repetidos que interrumpen la
 Los libros escaneados pueden tardar varios minutos. Si el navegador se queda sin memoria, prueba a dividir el PDF en partes más pequeñas.
 
 ## Qué conviene revisar
+
+- **Encabezados y pies.** Folio elimina líneas aisladas que se repiten en el mismo margen de páginas consecutivas o alternas. Un título repetido en esa posición podría desaparecer. Los encabezados que cambian mucho entre páginas pueden conservarse.
 
 - **Numeración.** En PDF digitales y escaneados, Folio quita los números aislados del margen superior o inferior cuando forman una secuencia entre páginas cercanas. Puede conservar números sueltos o romanos. Las páginas guardadas como imagen permanecen intactas.
 

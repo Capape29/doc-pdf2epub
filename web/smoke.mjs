@@ -50,6 +50,10 @@ try {
       assert.match(html, /<p>Otro texto independiente\.<\/p>/i);
     }
     page.off("request", track);
+    if (file.endsWith("margins.pdf")) {
+      assert.equal(html.match(/Revista de lectura/gi)?.length, 4, html);
+      assert.doesNotMatch(html, /Ediciones del Sur/i);
+    }
     if (file.endsWith("numbered.pdf")) {
       for (const n of [41, 42, 43, 44]) {
         assert.equal(html.split("<p>" + n + "</p>").length - 1, 1, html);

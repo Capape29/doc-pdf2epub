@@ -10,7 +10,7 @@ La meta es trabajar en una mejora por día, empezando por la calidad de lectura.
 
 - [x] **Día 1.** Reconstruir párrafos sin unir bloques de texto independientes.
 - [x] **Día 2.** Quitar la numeración de página sin borrar cifras del texto.
-- [ ] **Día 3.** Detectar y eliminar encabezados y pies repetidos.
+- [x] **Día 3.** Detectar y eliminar encabezados y pies repetidos.
 - [ ] **Día 4.** Unir palabras cortadas por un guion entre dos páginas.
 - [ ] **Día 5.** Limpiar espacios y caracteres introducidos por el OCR.
 - [ ] **Día 6.** Mantener separadas las intervenciones de un diálogo.

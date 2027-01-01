@@ -16,7 +16,7 @@ npm.cmd run build
 ..\.venv\Scripts\python.exe fixtures.py
 node lines.test.mjs
 node numbering.test.mjs
-node smoke.mjs build/numbered.pdf build/mixed.pdf build/test.docx build/test.pdf build/scan.pdf
+node smoke.mjs build/margins.pdf build/numbered.pdf build/mixed.pdf build/test.docx build/test.pdf build/scan.pdf
 ```
 
 Para verificar la versión publicada, define TEST_URL con la URL pública antes de ejecutar smoke.mjs. Usa únicamente documentos sintéticos de prueba. La prueba verifica la palabra Folio dentro de cada EPUB.
@@ -26,6 +26,8 @@ Para verificar la versión publicada, define TEST_URL con la URL pública antes 
 GitHub Pages sirve la raíz de gh-pages. Para actualizar, compila y copia solo el contenido de dist/ a un clon aparte de esa rama, conserva .nojekyll, revisa los cambios y publica un commit. Los cambios de main no se despliegan automáticamente. No se requiere ningún servicio de pago.
 
 ## Alcance
+
+Después de quitar la numeración, Folio compara la primera y la última línea visibles de páginas consecutivas o alternas. Busca líneas aisladas en el 8 % exterior de cada margen, o el 12 % para títulos entre adornos. Tolera cambios de mayúsculas, tildes y puntuación. La prueba margins.pdf comprueba que una frase repetida en el cuerpo se conserve aunque coincida con el encabezado.
 
 El filtro de numeración compara las posiciones verticales de las líneas de PDF.js y Tesseract antes de reconstruir los párrafos. Busca números aislados en el 10 % superior o inferior. Exige que otra página a una distancia máxima de tres páginas confirme la secuencia y la posición. Conserva las cifras del rango 1500–2100 por si son años. La prueba numbered.pdf repite cada número en el cuerpo y el pie de páginas digitales y escaneadas.
 
